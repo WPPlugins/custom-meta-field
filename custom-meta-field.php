@@ -4,8 +4,8 @@
  * Plugin Name:       Custom Meta Field
  * Plugin URI:        https://wordpress.org/plugins/custom-meta-field
  * Description:       This plugin allows you to add custom meta fields to your WordPress posts, pages, and custom post types. Easily manage additional information with a user-friendly interface.
- * Version:           1.0.1
- * Requires PHP:      7.0
+ * Version:           1.0.2
+ * Requires PHP:      7.4
  * Author:            Megha Shah
  * Author URI:        https://profiles.wordpress.org/rathimegha/
  * License:           GPL-2.0+

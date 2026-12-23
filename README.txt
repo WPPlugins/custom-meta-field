@@ -1,75 +1,107 @@
 === Custom Meta Field ===
-Plugin Name: Custom Meta Field
-Author: Megha Shah
 Contributors: rathimegha
-Tags: Custom Meta Field, Meta Box, Custom Field, Repeater
-Requires at least: 4.6 or higher
-Tested up to: 6.7.1
-Stable tag: 1.0.1
+Tags: custom-fields, meta-box, post-meta, custom-post-type, wordpress-fields
+Requires at least: 4.6
+Tested up to: 7.2
+Stable tag: 1.0.2
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Custom Meta Field
+Easily create and manage custom fields for WordPress posts, pages, and custom post types with a simple admin interface.
 
 == Description ==
 
-The Custom Meta Field Plugin enables you to effortlessly add and manage custom meta fields for posts, pages, and custom post types in WordPress. Enhance your content management capabilities by incorporating additional metadata with a user-friendly interface.
+Custom Meta Field is a simple and developer-friendly WordPress plugin that allows you to create and manage custom meta fields for posts, pages, and custom post types.
 
-**Features:**
-* Create custom meta fields for posts, pages, and custom post types.
-* Supports various field types including text, textarea, and images.
-* Easily integrates with the WordPress admin interface.
-* Flexible options for displaying meta fields both in the admin area and on the frontend.
-* Developer-friendly with hooks and filters for advanced customization.
+Add additional information to your WordPress content using a user-friendly admin interface without manually creating meta boxes for every post type.
 
-Manage your custom meta fields by navigating to the 'Settings > Custom Meta Fields' menu in the WordPress admin area.
+Whether you are building a custom WordPress website, managing dynamic content, or developing custom post types, Custom Meta Field helps you organize and manage additional content efficiently.
 
-== Changelog ==
+= Features =
 
-= 1.0.0 =
-* Initial release.
+* **Custom Meta Fields:** Create and manage custom fields for posts, pages, and custom post types.
+* **Multiple Field Types:** Add text, textarea, and image fields.
+* **Easy Administration:** Manage custom meta fields through the WordPress admin dashboard.
+* **Flexible Content Management:** Store additional information alongside your WordPress content.
+* **Frontend Access:** Retrieve saved custom field values using WordPress post meta functions.
+* **Developer Friendly:** Customize and extend functionality using available hooks and filters.
 
-== Upgrade Notice ==
+= How to Use =
 
-= 1.0.0 =
-* Initial release. No upgrades available yet.
+1. Install and activate the Custom Meta Field plugin.
+2. Navigate to Settings > Custom Meta Fields.
+3. Select the post type where you want to add custom fields.
+4. Configure your custom meta fields.
+5. Edit or create a post, page, or custom post type entry.
+6. Add values to the available custom fields.
+7. Save or update your content.
+
+= Retrieve Custom Meta Fields =
+
+You can retrieve the saved custom meta field data using WordPress's built-in get_post_meta() function.
+
+Example:
+
+    $custom_mfs = get_post_meta( get_the_ID(), 'custom_mfs', true );
+
+    if ( ! empty( $custom_mfs ) ) {
+        echo '<pre>';
+        print_r( $custom_mfs );
+        echo '</pre>';
+    }
+
+Note: The returned data structure depends on the configured custom fields. The example above is useful for inspecting the saved values during development.
+
+== Frequently Asked Questions ==
+
+= What is Custom Meta Field? =
+
+Custom Meta Field is a WordPress plugin that allows you to create and manage additional fields for posts, pages, and custom post types.
+
+= Which field types are supported? =
+
+The plugin currently supports text, textarea, and image fields.
+
+= Can I use custom fields with custom post types? =
+
+Yes. You can configure custom meta fields for custom post types as well as standard posts and pages.
+
+= How do I create a custom meta field? =
+
+Navigate to Settings > Custom Meta Fields in your WordPress admin dashboard. Select the desired post type and configure your custom fields.
+
+= Can I retrieve custom field values on the frontend? =
+
+Yes. You can retrieve saved custom field values using WordPress's get_post_meta() function.
+
+= Does this plugin require coding knowledge? =
+
+No. You can create and manage custom meta fields through the WordPress admin interface. Developers can also retrieve the saved values using PHP.
+
+== Installation ==
+
+1. Upload the plugin files to the /wp-content/plugins/custom-meta-field directory, or install the plugin directly through the WordPress Plugins screen.
+2. Activate the plugin through the Plugins screen in WordPress.
+3. Navigate to Settings > Custom Meta Fields.
+4. Configure your custom fields and start adding additional content to your posts, pages, and custom post types.
 
 == Screenshots ==
 
 1. Custom Meta Field - Settings
 2. Custom Meta Field - Custom post type page
 
-== Installation ==
+== Changelog ==
 
-This section describes how to install the plugin and get it working.
+= 1.0.2 =
+* Current stable release.
 
-e.g.
+= 1.0.1 =
+* Verified compatibility with WordPress 6.7.x.
 
-1. Upload the plugin files to the `/wp-content/plugins/custom-mf` directory, or install the plugin through the WordPress plugins screen directly.
-2. Activate the plugin through the 'Plugins' screen in WordPress.
+= 1.0.0 =
+* Initial release.
 
-== Frequently Asked Questions ==
+== Upgrade Notice ==
 
-= What field types are supported? =
-
-The plugin supports various field types including text, textarea, and image.
-
-= Can I display custom meta fields on the frontend? =
-
-Yes, custom meta fields can be displayed on the frontend using the following code:
-
-```php
-global $post;
-$custom_mfs = get_post_meta( $post->ID, 'custom_mfs', true );
-
-= How do I add a custom meta field? =
-
-To add a custom meta field, navigate to 'Settings > Custom Meta Field' in the WordPress admin menu. Select the post type where you want to add the custom meta field. Then, when adding a new post or editing an existing one, you will see the custom meta field settings below the content editor.
-
-== Credits ==
-
-Developed by Megha Shah
-
-== License ==
-
-This plugin is licensed under the GPLv2 or later.
+= 1.0.2 =
+* Current stable release of Custom Meta Field.
